@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12"><title>NEXUS | Personal Workspace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#090b12;--panel:#111522;--panel2:#151b2b;--line:#252c40;--text:#eef1fb;--muted:#8d96ad;--purple:#8b5cf6;--blue:#38bdf8;--green:#34d399;--red:#fb7185;--yellow:#fbbf24;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#251747 0,transparent 35%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:255px;background:#0d101a;border-left:1px solid var(--line);padding:24px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 25px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#2563eb);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 25px #7048dd55}.brand b{font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.navlabel{font-size:10px;color:#66708a;padding:15px 12px 8px;letter-spacing:1px}.nav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;border-radius:12px;background:transparent;color:#aab2c8;text-align:right;margin:3px 0;transition:.2s}.nav:hover,.nav.active{background:linear-gradient(90deg,#8b5cf622,#2563eb18);color:white}.nav.active{box-shadow:inset -3px 0 var(--purple)}.ico{width:22px;text-align:center;font-size:16px}
+.main{margin-right:255px;width:calc(100% - 255px);padding:28px 34px 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:12px}.topbar h1{font-size:25px;margin:3px 0}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#111522;color:#cbd2e5;border-radius:12px;padding:9px 13px;font-size:12px}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#141a29,#101522);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;box-shadow:0 12px 35px #0002}.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--glow,#8b5cf6);filter:blur(55px);opacity:.2;left:-20px;top:-35px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:25px;font-weight:800;margin:9px 0 2px;direction:ltr;text-align:right}.stat-note{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px;gap:12px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.btn{background:linear-gradient(135deg,var(--purple),#5b55d9);color:white;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:600;box-shadow:0 6px 18px #7048dd30}.btn.secondary{background:#20283b;border:1px solid #303a54;box-shadow:none;color:#dce3f7}.btn.danger{background:#3a1c2a;color:#ff9caf;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:#cbd2e5}.actions{display:flex;gap:8px;flex-wrap:wrap}
+input,textarea,select{width:100%;background:#0b0f19;border:1px solid #293148;border-radius:10px;padding:11px 12px;color:var(--text);outline:none;font-size:12px}input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:120px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:11px;color:var(--muted)}.field.full{grid-column:1/-1}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0e1320;border:1px solid #222b40;border-radius:12px}.item-main{min-width:0}.item-title{font-size:13px;font-weight:600;overflow-wrap:anywhere}.item-sub{font-size:10px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:#292044;color:#c4aaff}.positive{color:var(--green)}.negative{color:var(--red)}.warning{color:var(--yellow)}.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.quick button{background:#111827;border:1px solid var(--line);border-radius:13px;color:#dce3f7;padding:15px 8px;font-size:12px}.quick button span{display:block;font-size:20px;margin-bottom:7px}.search{max-width:330px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}.bar{height:8px;background:#252d42;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:10px}.mobile-head{display:none}.toast{position:fixed;bottom:22px;left:22px;background:#20283b;border:1px solid #414c68;padding:12px 18px;border-radius:12px;z-index:20;font-size:12px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:15;padding:15px}.modalback.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#111725;border:1px solid #343d55;border-radius:20px;padding:22px}.modal h3{margin:0 0 17px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.notearea{min-height:220px}.link{color:#8dcfff;text-decoration:none}.link:hover{text-decoration:underline}.check{accent-color:var(--purple);width:auto}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.sidebar{width: min(285px,85vw);transform:translateX(105%);transition:.25s;box-shadow:-20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 14px 90px}.mobile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.topbar{margin-bottom:20px}.topbar h1{font-size:20px}.top-actions .pill{display:none}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:21px}.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.search{max-width:100%}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">N</div><div><b>NEXUS</b><small>PERSONAL WORKSPACE</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="home"><span class="ico">⌂</span>داشبورد</button>
+ <button class="nav" data-page="finance"><span class="ico">◈</span>دخل و خرج</button>
+ <button class="nav" data-page="sites"><span class="ico">▣</span>کتابخانه سایت‌ها</button>
+ <button class="nav" data-page="notes"><span class="ico">▤</span>نوت‌بوک</button>
+ <button class="nav" data-page="code"><span class="ico">⌘</span>آرشیو کدها</button>
+ <button class="nav" data-page="projects"><span class="ico">◫</span>پروژه‌ها</button>
+ <button class="nav" data-page="tasks"><span class="ico">✓</span>مدیریت کارها</button>
+ <div class="navlabel">TOOLS & STORAGE</div>
+ <button class="nav" data-page="tools"><span class="ico">✳</span>ابزارهای کاربردی</button>
+ <button class="nav" data-page="backup"><span class="ico">⇅</span>پشتیبان‌گیری</button>
+ <div style="margin:25px 10px 0;padding-top:15px;border-top:1px solid var(--line);font-size:10px;color:#66708a">نسخه شخصی · ذخیره‌سازی محلی</div>
+</aside>
+<main class="main">
+ <div class="mobile-head"><button class="btn secondary" id="menuBtn">☰ منو</button><div class="brand" style="padding:0"><div class="logo">N</div><b>NEXUS</b></div></div>
+ <header class="topbar"><div><div class="eyebrow" id="today">PERSONAL WORKSPACE</div><h1 id="pageTitle">داشبورد</h1></div><div class="top-actions"><span class="pill" id="clock">--:--</span><button class="btn" onclick="openQuick()">＋ افزودن سریع</button></div></header>
+ <section class="page active" id="page-home">
+  <div class="grid stats">
+   <div class="card stat" style="--glow:#8b5cf6"><div class="stat-label">موجودی خالص</div><div class="stat-value" id="homeBalance">۰</div><div class="stat-note">درآمد منهای هزینه‌ها</div></div>
+   <div class="card stat" style="--glow:#34d399"><div class="stat-label">کل درآمد</div><div class="stat-value positive" id="homeIncome">۰</div><div class="stat-note">مجموع درآمدهای ثبت‌شده</div></div>
+   <div class="card stat" style="--glow:#fb7185"><div class="stat-label">کل هزینه‌ها</div><div class="stat-value negative" id="homeExpense">۰</div><div class="stat-note">مجموع مخارج ثبت‌شده</div></div>
+   <div class="card stat" style="--glow:#38bdf8"><div class="stat-label">طلب از دیگران</div><div class="stat-value" id="homeDebt">۰</div><div class="stat-note">مبالغی که باید دریافت کنی</div></div>
+  </div>
+  <div class="section-head"><h2>دسترسی سریع</h2><span class="muted small">بخش‌های پرکاربرد</span></div>
+  <div class="quick">
+   <button onclick="go('finance')"><span>💰</span>ثبت دخل و خرج</button><button onclick="go('notes')"><span>📓</span>یادداشت جدید</button><button onclick="go('sites')"><span>🔗</span>ذخیره سایت</button><button onclick="go('code')"><span>💻</span>ذخیره کد</button>
+  </div>
+  <div class="grid two">
+   <div><div class="section-head"><h2>آخرین تراکنش‌ها</h2><button class="btn ghost" onclick="go('finance')">مشاهده همه</button></div><div class="card list" id="recentTx"></div></div>
+   <div><div class="section-head"><h2>کارهای پیش‌رو</h2><button class="btn ghost" onclick="go('tasks')">مدیریت</button></div><div class="card list" id="homeTasks"></div></div>
+  </div>
+  <div class="section-head"><h2>خلاصه فضای کاری</h2></div><div class="grid three">
+   <div class="card"><div class="stat-label">سایت‌های ذخیره‌شده</div><div class="stat-value" id="countSites">۰</div></div><div class="card"><div class="stat-label">یادداشت‌ها</div><div class="stat-value" id="countNotes">۰</div></div><div class="card"><div class="stat-label">پروژه‌ها</div><div class="stat-value" id="countProjects">۰</div></div>
+  </div>
+ </section>
+ <section class="page" id="page-finance">
+  <div class="grid stats">
+   <div class="card stat"><div class="stat-label">مجموع درآمد</div><div class="stat-value positive" id="fIncome">۰</div></div><div class="card stat"><div class="stat-label">مجموع هزینه</div><div class="stat-value negative" id="fExpense">۰</div></div><div class="card stat"><div class="stat-label">مانده حساب</div><div class="stat-value" id="fBalance">۰</div></div><div class="card stat"><div class="stat-label">بدهی/طلب باز</div><div class="stat-value warning" id="fOpenDebt">۰</div></div>
+  </div>
+  <div class="section-head"><h2>ثبت تراکنش</h2></div>
+  <div class="card"><form id="txForm" class="formgrid">
+   <div class="field"><label>نوع تراکنش</label><select id="txType"><option value="income">درآمد / حقوق</option><option value="expense">هزینه / خرید</option></select></div>
+   <div class="field"><label>مبلغ (تومان)</label><input id="txAmount" type="number" min="0" required placeholder="مثلاً 15000000"></div>
+   <div class="field"><label>عنوان</label><input id="txTitle" required placeholder="مثلاً حقوق آذر یا خرید قطعات"></div>
+   <div class="field"><label>دسته‌بندی</label><select id="txCategory"><option>حقوق</option><option>خوراک</option><option>خرید</option><option>قبض و اینترنت</option><option>حمل‌ونقل</option><option>تفریح</option><option>درمان</option><option>کار و پروژه</option><option>سایر</option></select></div>
+   <div class="field"><label>تاریخ</label><input id="txDate" type="date" required></div><div class="field"><label>توضیحات (اختیاری)</label><input id="txMemo" placeholder="جزئیات بیشتر..."></div>
+   <div class="field full"><button class="btn">＋ ثبت تراکنش</button></div>
+  </form></div>
+  <div class="section-head"><h2>بدهکارها و طلبکارها</h2></div>
+  <div class="card"><form id="debtForm" class="formgrid">
+   <div class="field"><label>نام شخص</label><input id="debtName" required placeholder="نام فرد"></div><div class="field"><label>مبلغ (تومان)</label><input id="debtAmount" type="number" min="0" required placeholder="مبلغ"></div>
+   <div class="field"><label>نوع</label><select id="debtType"><option value="owedToMe">به من بدهکار است (طلب من)</option><option value="iOwe">من بدهکارم</option></select></div><div class="field"><label>توضیحات</label><input id="debtMemo" placeholder="علت بدهی"></div>
+   <div class="field full"><button class="btn secondary">＋ افزودن بدهی / طلب</button></div>
+  </form><div class="list" id="debtList" style="margin-top:15px"></div></div>
+  <div class="section-head"><h2>تاریخچه دخل و خرج</h2><input class="search" id="txSearch" placeholder="جستجو در تراکنش‌ها..."></div>
+  <div class="card tablewrap"><table><thead><tr><th>عنوان</th><th>دسته</th><th>تاریخ</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="txRows"></tbody></table></div>
+ </section>
+ <section class="page" id="page-sites">
+  <div class="section-head"><h2>کتابخانه سایت‌ها</h2><input class="search" id="siteSearch" placeholder="جستجوی سایت..."></div>
+  <div class="card"><form id="siteForm" class="formgrid"><div class="field"><label>نام سایت</label><input id="siteName" required placeholder="مثلاً GitHub"></div><div class="field"><label>آدرس لینک</label><input id="siteUrl" type="url" required placeholder="https://example.com"></div><div class="field"><label>دسته‌بندی</label><select id="siteCat"><option>برنامه‌نویسی</option><option>طراحی و گرافیک</option><option>هوش مصنوعی</option><option>دانلود و ابزار</option><option>آموزش</option><option>سرگرمی</option><option>مالی</option><option>سایر</option></select></div><div class="field"><label>کاربرد سایت</label><input id="siteDesc" placeholder="این سایت چه کاری انجام می‌دهد؟"></div><div class="field full"><button class="btn">＋ ذخیره سایت</button></div></form></div>
+  <div class="section-head"><h2>سایت‌های من</h2><span class="muted small" id="siteCount"></span></div><div class="grid three" id="siteGrid"></div>
+ </section>
+ <section class="page" id="page-notes">
+  <div class="section-head"><h2>دفترچه یادداشت</h2><input class="search" id="noteSearch" placeholder="جستجو در یادداشت‌ها..."></div>
+  <div class="card"><form id="noteForm" class="formgrid"><div class="field"><label>عنوان یادداشت</label><input id="noteTitle" required placeholder="عنوان"></div><div class="field"><label>دسته‌بندی</label><select id="noteCat"><option>شخصی</option><option>ایده</option><option>آموزش</option><option>کار</option><option>مهم</option></select></div><div class="field full"><label>متن یادداشت</label><textarea id="noteBody" class="notearea" required placeholder="هر چیزی که می‌خواهی اینجا بنویس..."></textarea></div><div class="field full"><button class="btn">＋ ذخیره یادداشت</button></div></form></div>
+  <div class="section-head"><h2>یادداشت‌های ذخیره‌شده</h2></div><div class="grid two" id="noteGrid"></div>
+ </section>
+ <section class="page" id="page-code">
+  <div class="section-head"><h2>آرشیو کدها</h2><input class="search" id="codeSearch" placeholder="جستجوی کد..."></div>
+  <div class="card"><form id="codeForm" class="formgrid"><div class="field"><label>عنوان کد</label><input id="codeTitle" required placeholder="مثلاً دستور پاک‌سازی DNS"></div><div class="field"><label>زبان / نوع</label><select id="codeLang"><option>HTML</option><option>CSS</option><option>JavaScript</option><option>Python</option><option>PowerShell</option><option>CMD</option><option>SQL</option><option>متفرقه</option></select></div><div class="field full"><label>توضیحات</label><input id="codeDesc" placeholder="کاربرد این کد..."></div><div class="field full"><label>کد</label><textarea id="codeBody" required style="direction:ltr;text-align:left;min-height:180px;font-family:Consolas,monospace" placeholder="Paste your code here..."></textarea></div><div class="field full"><button class="btn">＋ ذخیره کد</button></div></form></div>
+  <div class="section-head"><h2>کدهای من</h2></div><div class="list" id="codeList"></div>
+ </section>
+ <section class="page" id="page-projects">
+  <div class="section-head"><h2>مدیریت پروژه‌ها</h2></div>
+  <div class="card"><form id="projectForm" class="formgrid"><div class="field"><label>نام پروژه</label><input id="projectName" required placeholder="مثلاً طراحی سایت شخصی"></div><div class="field"><label>وضعیت</label><select id="projectStatus"><option>در حال انجام</option><option>در انتظار</option><option>تکمیل‌شده</option></select></div><div class="field"><label>درصد پیشرفت</label><input id="projectProgress" type="number" min="0" max="100" value="0"></div><div class="field"><label>لینک مرتبط (اختیاری)</label><input id="projectUrl" type="url" placeholder="https://..."></div><div class="field full"><label>توضیحات</label><textarea id="projectDesc" placeholder="جزئیات پروژه..."></textarea></div><div class="field full"><button class="btn">＋ افزودن پروژه</button></div></form></div>
+  <div class="section-head"><h2>پروژه‌های من</h2></div><div class="grid two" id="projectGrid"></div>
+ </section>
+ <section class="page" id="page-tasks">
+  <div class="section-head"><h2>مدیریت کارها</h2></div>
+  <div class="card"><form id="taskForm" class="formgrid"><div class="field"><label>عنوان کار</label><input id="taskTitle" required placeholder="کاری که باید انجام بدهم"></div><div class="field"><label>مهلت انجام</label><input id="taskDate" type="date"></div><div class="field"><label>اولویت</label><select id="taskPriority"><option>معمولی</option><option>مهم</option><option>فوری</option></select></div><div class="field"><label>توضیحات</label><input id="taskDesc" placeholder="اختیاری"></div><div class="field full"><button class="btn">＋ افزودن کار</button></div></form></div>
+  <div class="section-head"><h2>فهرست کارها</h2><select id="taskFilter" style="max-width:170px"><option value="all">همه کارها</option><option value="open">انجام‌نشده</option><option value="done">انجام‌شده</option></select></div><div class="card list" id="taskList"></div>
+ </section>
+ <section class="page" id="page-tools">
+  <div class="section-head"><h2>ابزارهای کاربردی</h2></div>
+  <div class="grid two">
+   <div class="card"><h3>ماشین‌حساب</h3><input id="calcInput" placeholder="مثلاً 1200000 + 350000" style="direction:ltr;text-align:left"><div class="actions" style="margin-top:10px"><button class="btn" onclick="calculate()">محاسبه</button><button class="btn ghost" onclick="document.getElementById('calcInput').value=''">پاک کردن</button></div><div id="calcResult" class="stat-value" style="font-size:20px;margin-top:14px">نتیجه</div></div>
+   <div class="card"><h3>تبدیل واحد طول</h3><div class="formgrid"><div class="field"><label>مقدار</label><input id="unitValue" type="number" value="1"></div><div class="field"><label>از</label><select id="unitFrom"><option value="mm">میلی‌متر</option><option value="cm">سانتی‌متر</option><option value="m">متر</option><option value="inch">اینچ</option></select></div><div class="field"><label>به</label><select id="unitTo"><option value="cm">سانتی‌متر</option><option value="mm">میلی‌متر</option><option value="m">متر</option><option value="inch">اینچ</option></select></div></div><button class="btn" style="margin-top:12px" onclick="convertUnit()">تبدیل</button><div id="unitResult" class="stat-value" style="font-size:20px;margin-top:14px">نتیجه</div></div>
+   <div class="card"><h3>تولید رمز تصادفی</h3><div class="field"><label>طول رمز</label><input id="passLength" type="number" min="6" max="64" value="16"></div><button class="btn" style="margin-top:12px" onclick="makePassword()">ساخت رمز</button><input id="passResult" readonly style="direction:ltr;text-align:left;margin-top:12px"><button class="btn ghost" style="margin-top:8px" onclick="copyText('passResult')">کپی رمز</button></div>
+   <div class="card"><h3>تولید کد رنگ</h3><div class="field"><label>انتخاب رنگ</label><input id="colorPick" type="color" value="#8b5cf6" style="height:48px;padding:4px"></div><input id="colorHex" value="#8b5cf6" readonly style="direction:ltr;text-align:left;margin-top:10px"><button class="btn ghost" style="margin-top:8px" onclick="copyText('colorHex')">کپی HEX</button></div>
+  </div>
+ </section>
+ <section class="page" id="page-backup">
+  <div class="section-head"><h2>پشتیبان‌گیری و اطلاعات</h2></div>
+  <div class="card"><h3>اطلاعاتت را امن نگه دار</h3><p class="muted small">همه اطلاعات NEXUS در حافظه مرورگر همین دستگاه ذخیره می‌شود. با پاک کردن اطلاعات مرورگر ممکن است داده‌ها از بین بروند؛ پس مرتب فایل پشتیبان بگیر.</p><div class="actions" style="margin-top:18px"><button class="btn" onclick="exportData()">⬇ دریافت فایل پشتیبان</button><label class="btn secondary" style="display:inline-flex;align-items:center">⬆ بازیابی پشتیبان<input type="file" id="importFile" accept="application/json" style="display:none"></label></div></div>
+  <div class="card" style="margin-top:16px"><h3>درباره ذخیره‌سازی</h3><p class="muted small">این نسخه بدون حساب کاربری و بدون سرور کار می‌کند. اطلاعات در LocalStorage مرورگر ذخیره می‌شوند و به‌صورت خودکار بین گوشی و کامپیوتر همگام نمی‌شوند. برای همگام‌سازی ابری در نسخه بعدی می‌توانیم Supabase اضافه کنیم.</p><button class="btn danger" onclick="clearAll()">حذف همه اطلاعات</button></div>
+ </section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modalback" id="quickModal"><div class="modal"><h3>افزودن سریع</h3><div class="grid two"><button class="btn secondary" onclick="closeQuick();go('finance')">💰 تراکنش مالی</button><button class="btn secondary" onclick="closeQuick();go('notes')">📓 یادداشت</button><button class="btn secondary" onclick="closeQuick();go('sites')">🔗 سایت</button><button class="btn secondary" onclick="closeQuick();go('tasks')">✓ کار جدید</button></div><div class="modalfoot"><button class="btn ghost" onclick="closeQuick()">بستن</button></div></div></div>
+<script>
+const KEY='nexus_personal_workspace_v1';
+let db=load();
+function blank(){return {tx:[],debts:[],sites:[],notes:[],codes:[],projects:[],tasks:[]}}
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return Number(n||0).toLocaleString('fa-IR')+' تومان'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateNow(){return new Date().toISOString().slice(0,10)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('pageTitle').textContent=({home:'داشبورد',finance:'دخل و خرج',sites:'کتابخانه سایت‌ها',notes:'نوت‌بوک',code:'آرشیو کدها',projects:'پروژه‌ها',tasks:'مدیریت کارها',tools:'ابزارهای کاربردی',backup:'پشتیبان‌گیری'})[p];document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0)}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function openQuick(){document.getElementById('quickModal').classList.add('show')}function closeQuick(){document.getElementById('quickModal').classList.remove('show')}
+document.getElementById('quickModal').addEventListener('click',e=>{if(e.target.id==='quickModal')closeQuick()});
+function sum(type){return db.tx.filter(x=>x.type===type).reduce((a,b)=>a+Number(b.amount),0)}
+function renderHome(){
+ let inc=sum('income'),out=sum('expense'),debt=db.debts.filter(x=>x.type==='owedToMe').reduce((a,b)=>a+Number(b.amount),0);
+ [['homeBalance',money(inc-out)],['homeIncome',money(inc)],['homeExpense',money(out)],['homeDebt',money(debt)],['countSites',db.sites.length],['countNotes',db.notes.length],['countProjects',db.projects.length]].forEach(([i,v])=>document.getElementById(i).textContent=v);
+ let tx=[...db.tx].sort((a,b)=>b.created-a.created).slice(0,5);document.getElementById('recentTx').innerHTML=tx.length?tx.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.title)}</div><div class="item-sub">${esc(x.category)} · ${esc(x.date)}</div></div><b class="${x.type==='income'?'positive':'negative'}">${x.type==='income'?'+':'−'}${money(x.amount)}</b></div>`).join(''):'<div class="empty">هنوز تراکنشی ثبت نکردی.</div>';
+ let tasks=db.tasks.filter(x=>!x.done).slice(0,5);document.getElementById('homeTasks').innerHTML=tasks.length?tasks.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.title)}</div><div class="item-sub">${esc(x.date||'بدون مهلت')}</div></div><span class="tag">${esc(x.priority)}</span></div>`).join(''):'<div class="empty">کاری برای نمایش نیست.</div>';
+}
+function renderFinance(){
+ let inc=sum('income'),out=sum('expense'),open=db.debts.reduce((a,b)=>a+Number(b.amount),0);
+ [['fIncome',money(inc)],['fExpense',money(out)],['fBalance',money(inc-out)],['fOpenDebt',money(open)]].forEach(([i,v])=>document.getElementById(i).textContent=v);
+ let q=(document.getElementById('txSearch').value||'').toLowerCase();
+ let rows=[...db.tx].sort((a,b)=>b.created-a.created).filter(x=>(x.title+x.category+x.memo).toLowerCase().includes(q));
+ document.getElementById('txRows').innerHTML=rows.length?rows.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${esc(x.date)}</td><td class="${x.type==='income'?'positive':'negative'}">${x.type==='income'?'+':'−'} ${money(x.amount)}</td><td><button class="btn danger" onclick="del('tx','${x.id}')">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">تراکنشی ثبت نشده است.</td></tr>';
+ document.getElementById('debtList').innerHTML=db.debts.length?db.debts.map(x=>`<div class="item"><div class="item-main"><div class="item-title">${esc(x.name)} <span class="tag">${x.type==='owedToMe'?'طلب من':'بدهی من'}</span></div><div class="item-sub">${esc(x.memo||'بدون توضیح')}</div></div><b>${money(x.amount)}</b><button class="btn secondary" onclick="settleDebt('${x.id}')">تسویه</button><button class="btn danger" onclick="del('debts','${x.id}')">×</button></div>`).join(''):'<div class="empty">بدهی یا طلبی ثبت نکردی.</div>';
+}
+document.getElementById('txDate').value=dateNow();
+document.getElementById('txForm').onsubmit=e=>{e.preventDefault();db.tx.push({id:id(),type:txType.value,amount:Number(txAmount.value),title:txTitle.value,category:txCategory.value,date:txDate.value,memo:txMemo.value,created:Date.now()});e.target.reset();txDate.value=dateNow();save();toast('تراکنش ثبت شد')};
+document.getElementById('debtForm').onsubmit=e=>{e.preventDefault();db.debts.push({id:id(),name:debtName.value,amount:Number(debtAmount.value),type:debtType.value,memo:debtMemo.value});e.target.reset();save();toast('مورد ثبت شد')};
+document.getElementById('txSearch').oninput=renderFinance;
+function settleDebt(i){if(confirm('این مورد تسویه شد و از فهرست حذف شود؟')){db.debts=db.debts.filter(x=>x.id!==i);save()}}
+function renderSites(){let q=(siteSearch.value||'').toLowerCase(),a=db.sites.filter(x=>(x.name+x.url+x.desc+x.cat).toLowerCase().includes(q));siteCount.textContent=a.length+' سایت';siteGrid.innerHTML=a.length?a.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">${esc(x.cat)}</span><button class="btn danger" onclick="del('sites','${x.id}')">حذف</button></div><h3>${esc(x.name)}</h3><p class="muted small">${esc(x.desc||'بدون توضیح')}</p><a class="link small" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a></div>`).join(''):'<div class="card empty">هنوز سایتی ذخیره نکردی.</div>'}
+siteForm.onsubmit=e=>{e.preventDefault();let u=siteUrl.value.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;db.sites.push({id:id(),name:siteName.value,url:u,cat:siteCat.value,desc:siteDesc.value});e.target.reset();save();toast('سایت ذخیره شد')};siteSearch.oninput=renderSites;
+function renderNotes(){let q=(noteSearch.value||'').toLowerCase(),a=db.notes.filter(x=>(x.title+x.body+x.cat).toLowerCase().includes(q));noteGrid.innerHTML=a.length?a.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">${esc(x.cat)}</span><button class="btn danger" onclick="del('notes','${x.id}')">حذف</button></div><h3>${esc(x.title)}</h3><p class="muted small" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.body)}</p><div class="item-sub">${esc(x.date)}</div></div>`).join(''):'<div class="card empty">یادداشتی پیدا نشد.</div>'}
+noteForm.onsubmit=e=>{e.preventDefault();db.notes.unshift({id:id(),title:noteTitle.value,cat:noteCat.value,body:noteBody.value,date:new Date().toLocaleDateString('fa-IR')});e.target.reset();save();toast('یادداشت ذخیره شد')};noteSearch.oninput=renderNotes;
+function renderCodes(){let q=(codeSearch.value||'').toLowerCase(),a=db.codes.filter(x=>(x.title+x.lang+x.desc+x.body).toLowerCase().includes(q));codeList.innerHTML=a.length?a.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><span class="tag">${esc(x.lang)}</span><h3>${esc(x.title)}</h3><div class="item-sub">${esc(x.desc||'')}</div></div><div class="actions"><button class="btn secondary" onclick="copyCode('${x.id}')">کپی کد</button><button class="btn danger" onclick="del('codes','${x.id}')">حذف</button></div></div><pre style="direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#090d16;padding:14px;border-radius:12px;color:#b9d8ff;font-size:11px;max-height:260px;overflow:auto">${esc(x.body)}</pre></div>`).join(''):'<div class="card empty">کدی ذخیره نشده است.</div>'}
+codeForm.onsubmit=e=>{e.preventDefault();db.codes.unshift({id:id(),title:codeTitle.value,lang:codeLang.value,desc:codeDesc.value,body:codeBody.value});e.target.reset();save();toast('کد ذخیره شد')};codeSearch.oninput=renderCodes;
+function copyCode(i){let x=db.codes.find(z=>z.id===i);if(x)navigator.clipboard.writeText(x.body).then(()=>toast('کد کپی شد')).catch(()=>toast('کپی در این مرورگر در دسترس نیست'))}
+function renderProjects(){projectGrid.innerHTML=db.projects.length?db.projects.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">${esc(x.status)}</span><button class="btn danger" onclick="del('projects','${x.id}')">حذف</button></div><h3>${esc(x.name)}</h3><p class="muted small">${esc(x.desc||'')}</p><div class="bar"><i style="width:${Math.min(100,Math.max(0,x.progress))}%"></i></div><div class="item-sub">${x.progress}% پیشرفت ${x.url?' · <a class="link" target="_blank" href="'+esc(x.url)+'">لینک پروژه</a>':''}</div></div>`).join(''):'<div class="card empty">هنوز پروژه‌ای اضافه نکردی.</div>'}
+projectForm.onsubmit=e=>{e.preventDefault();db.projects.push({id:id(),name:projectName.value,status:projectStatus.value,progress:Number(projectProgress.value),url:projectUrl.value,desc:projectDesc.value});e.target.reset();projectProgress.value=0;save();toast('پروژه اضافه شد')};
+function renderTasks(){let f=taskFilter.value,a=db.tasks.filter(x=>f==='all'||(f==='done'?x.done:!x.done));taskList.innerHTML=a.length?a.map(x=>`<div class="item"><div class="item-main"><div class="item-title" style="${x.done?'text-decoration:line-through;color:#7f899e':''}">${esc(x.title)}</div><div class="item-sub">${esc(x.date||'بدون مهلت')} · ${esc(x.desc||'')}</div></div><span class="tag">${esc(x.priority)}</span><label class="small"><input class="check" type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}')"> انجام شد</label><button class="btn danger" onclick="del('tasks','${x.id}')">×</button></div>`).join(''):'<div class="empty">کاری در این فهرست نیست.</div>'}
+taskForm.onsubmit=e=>{e.preventDefault();db.tasks.push({id:id(),title:taskTitle.value,date:taskDate.value,priority:taskPriority.value,desc:taskDesc.value,done:false});e.target.reset();save();toast('کار اضافه شد')};taskFilter.onchange=renderTasks;
+function toggleTask(i){let x=db.tasks.find(z=>z.id===i);if(x)x.done=!x.done;save()}
+function del(k,i){if(confirm('از حذف این مورد مطمئنی؟')){db[k]=db[k].filter(x=>x.id!==i);save();toast('حذف شد')}}
+function renderAll(){renderHome();renderFinance();renderSites();renderNotes();renderCodes();renderProjects();renderTasks()}
+function calculate(){try{let s=calcInput.value;if(!/^[0-9+\-*/().\s%]+$/.test(s))throw 0;let r=Function('"use strict";return ('+s+')')();if(!Number.isFinite(r))throw 0;calcResult.textContent=Number(r.toFixed(8)).toLocaleString('fa-IR')}catch(e){calcResult.textContent='عبارت نامعتبر'}}
+function convertUnit(){let factor={mm:.001,cm:.01,m:1,inch:.0254};let v=Number(unitValue.value)*factor[unitFrom.value]/factor[unitTo.value];unitResult.textContent=v.toLocaleString('fa-IR',{maximumFractionDigits:6})+' '+unitTo.options[unitTo.selectedIndex].text}
+function makePassword(){let n=Math.max(6,Math.min(64,Number(passLength.value)||16)),s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';let a=new Uint32Array(n);crypto.getRandomValues(a);passResult.value=Array.from(a,x=>s[x%s.length]).join('')}
+function copyText(i){let e=document.getElementById(i);e.select();navigator.clipboard?.writeText(e.value).then(()=>toast('کپی شد')).catch(()=>toast('امکان کپی خودکار نیست'))}
+colorPick.oninput=()=>colorHex.value=colorPick.value;
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='nexus-backup-'+dateNow()+'.json';a.click();URL.revokeObjectURL(u);toast('فایل پشتیبان آماده شد')}
+importFile.onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object')throw 0;db={...blank(),...x};save();toast('پشتیبان بازیابی شد')}catch(z){toast('فایل پشتیبان معتبر نیست')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('تمام اطلاعات ذخیره‌شده پاک شوند؟ این کار برگشت‌پذیر نیست.')){db=blank();save();toast('اطلاعات پاک شد')}}
+function tick(){let d=new Date();clock.textContent=d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});today.textContent=d.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+tick();setInterval(tick,10000);renderAll();
+</script></body></html>
